@@ -1,0 +1,8 @@
+---
+- name: ROS 2 Jazzy Development Environment Setup
+  hosts: localhost
+  connection: local # Tells Ansible not to use SSH since it's the local machine
+  become: true # Runs everything with sudo
+
+  roles:
+    - install_ros_jazzy

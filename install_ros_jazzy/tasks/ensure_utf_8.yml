@@ -3,7 +3,7 @@
   ansible.builtin.apt:
     name: locales
     state: present
-    update_cache: yes
+    update_cache: true
 
 - name: Generate en_US.UTF-8 locale
   community.general.locale_gen:
@@ -23,7 +23,7 @@
       LANG=en_US.UTF-8
       LC_ALL=en_US.UTF-8
     dest: /etc/default/locale
-    mode: '0644'
+    mode: "0644"
 
 - name: Verify locale settings (Optional)
   ansible.builtin.command: locale

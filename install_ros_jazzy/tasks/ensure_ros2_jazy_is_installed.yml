@@ -5,7 +5,7 @@
     upgrade: dist
   become: true
 
-- name: install ROS Jazy Desktop
+- name: Install ROS Jazy Desktop
   ansible.builtin.apt:
     name: ros-jazzy-desktop
     update_cache: true

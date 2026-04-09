@@ -1,0 +1,35 @@
+# Ansible specific
+*.retry
+*.log
+
+# Python artifacts
+**/__pycache__/
+*.py[co]
+
+# Molecule (Testing)
+.molecule/
+.cache/
+molecule/default/molecule.yml.bak
+
+# Virtual Environments
+.venv/
+venv/
+ENV/
+
+# System / Editor files
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Optional: Ignore specific secrets (if not using Vault)
+group_vars/all/secret.yml
+
+collections*
+
+# Ansible Navigator Artifacts and Logs
+*-artifact-*.json
+ansible-navigator.log
+
+# Ansible local collections (Third-party code)
+collections/
