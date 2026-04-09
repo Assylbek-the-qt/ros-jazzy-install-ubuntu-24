@@ -1,0 +1,35 @@
+---
+- name: Ensure locales package is installed
+  ansible.builtin.apt:
+    name: locales
+    state: present
+    update_cache: yes
+
+- name: Generate en_US.UTF-8 locale
+  community.general.locale_gen:
+    name: en_US.UTF-8
+    state: present
+
+- name: Set system-wide locale settings
+  ansible.builtin.debconf:
+    name: locales
+    question: locales/default_environment_locale
+    value: en_US.UTF-8
+    vtype: select
+
+- name: Ensure LANG and LC_ALL are set in /etc/default/locale
+  ansible.builtin.copy:
+    content: |
+      LANG=en_US.UTF-8
+      LC_ALL=en_US.UTF-8
+    dest: /etc/default/locale
+    mode: '0644'
+
+- name: Verify locale settings (Optional)
+  ansible.builtin.command: locale
+  register: locale_output
+  changed_when: false
+
+- name: Print locale settings
+  ansible.builtin.debug:
+    var: locale_output.stdout_lines

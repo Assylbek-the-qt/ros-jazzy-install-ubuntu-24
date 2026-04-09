@@ -1,0 +1,10 @@
+# tasks file for install_ros_jazzy
+---
+- name: Ensure utf-8 locale is used
+  ansible.builtin.import_tasks: ensure_utf_8.yml
+
+- name: Ensure requirement repositories are enabled
+  ansible.builtin.import_tasks: ensure_requirement_repositories_enabled.yml
+
+- name: Ensure ros2 jazzy is installed
+  ansible.builtin.import_tasks: ensure_ros2_jazy_is_installed.yml

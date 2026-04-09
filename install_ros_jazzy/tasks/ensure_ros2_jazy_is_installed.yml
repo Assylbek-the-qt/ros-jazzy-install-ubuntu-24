@@ -1,0 +1,12 @@
+---
+- name: Update and upgrade all packages
+  ansible.builtin.apt:
+    update_cache: true
+    upgrade: dist
+  become: true
+
+- name: install ROS Jazy Desktop
+  ansible.builtin.apt:
+    name: ros-jazzy-desktop
+    update_cache: true
+  become: true
